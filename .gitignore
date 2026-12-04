@@ -1,0 +1,6 @@
+target/
+node_modules/
+web/asciidoctor.js
+*.oiplugin
+*.key
+dist/

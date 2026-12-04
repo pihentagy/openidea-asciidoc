@@ -1,0 +1,12 @@
+{
+  "name": "openidea-asciidoc-web",
+  "private": true,
+  "description": "Pins Asciidoctor.js for the preview page; `npm run build` copies its browser build into web/.",
+  "scripts": {
+    "build": "cp node_modules/@asciidoctor/core/build/browser/index.js web/asciidoctor.js",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "@asciidoctor/core": "4.3.0"
+  }
+}

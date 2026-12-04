@@ -1,0 +1,33 @@
+id = "pihentagy.asciidoc"
+name = "AsciiDoc Preview"
+version = "0.1.0"
+description = "A live preview beside the text of .adoc / .asciidoc files, rendered with Asciidoctor.js as you type; it scrolls with the text editor and Ctrl+click jumps to the source. The sections show in Structure and the breadcrumbs."
+authors = ["Gergely Kontra"]
+license = "MIT"
+categories = ["languages"]
+engines.openidea = "^1.9"
+wasm = "dist/plugin.wasm"
+activation = ["on-language:asciidoc"]
+
+[capabilities]
+# editor.read: the scroll-sync panel sees and scrolls the text editor; project.read: Ctrl+click opens the file at a line.
+required = ["editor.read", "project.read"]
+
+[[contributes.customEditors]]
+id = "preview"
+title = "Preview"
+patterns = ["*.adoc", "*.asciidoc"]
+priority = "default"
+layout = "split"
+web = "web/index.html"
+
+[[contributes.providers]]
+kinds = ["document-symbols"]
+languages = ["asciidoc"]
+
+# Draws nothing; 40 px is the narrowest panel the IDE allows.
+[[contributes.editorPanels]]
+id = "scroll-sync"
+web = "web/scroll-sync.html"
+width = 40
+when = "editorLangId == asciidoc"
